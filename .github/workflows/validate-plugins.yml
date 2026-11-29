@@ -46,3 +46,12 @@ jobs:
             exit 1
           fi
           rm -f "$fixture"
+
+      - name: Check the release version guard
+        run: |
+          current=$(jq -r '.metadata.version' .claude-plugin/marketplace.json)
+          bash .github/scripts/check-release-version.sh "$current"
+          if bash .github/scripts/check-release-version.sh "0.0.0-mismatch"; then
+            echo "::error::expected check-release-version.sh to fail when the marketplace version differs"
+            exit 1
+          fi
