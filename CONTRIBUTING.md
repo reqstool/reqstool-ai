@@ -55,3 +55,11 @@ When you change a skill, run its cases; when you add a skill, add a case with a 
 3. Bump `metadata.version` in `.claude-plugin/marketplace.json`.
 4. Test locally.
 5. Submit a PR.
+
+## Releasing
+
+1. Bump `metadata.version` in `.claude-plugin/marketplace.json` to the version being released.
+2. Run the **Release** workflow from `main`. Leave `dry-run` on first: it resolves the version and checks that it matches the marketplace version, and nothing is tagged.
+3. Run it again with `dry-run` off. The tag and prerelease are created, then the run waits for approval of the `stable` environment before marking the release as latest.
+
+The workflow is a thin caller of the shared release workflows in `reqstool/.github`; see its `RELEASING.md` for what each step does.
