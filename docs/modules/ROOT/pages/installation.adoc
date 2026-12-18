@@ -57,6 +57,24 @@ modules:
 
 Edit the values to match your project's structure. See xref:configuration.adoc[Configuration] for the full reference.
 
+== Language server (Claude Code)
+
+In Claude Code, the `reqstool` plugin starts the reqstool language server (`reqstool lsp`) for `.yml` files, which gives hover, go to definition, find references and diagnostics on requirement and SVC IDs in `requirements.yml`, `software_verification_cases.yml` and `manual_verification_results.yml`.
+Other YAML files (workflows, `antora.yml` and so on) get no diagnostics or results from it.
+It needs reqstool 1.0 or later on your `PATH`:
+
+[source,bash]
+----
+pipx install reqstool
+----
+
+The plugin deliberately does not claim `.py`, `.java`, `.ts` or `.js`.
+Claude Code runs one language server per file extension, so claiming them would either replace your Python, Java or TypeScript language server or be ignored in favour of it, depending on plugin load order.
+
+If another enabled plugin already claims `.yml`, only the first registered server handles those files, and the `/plugin` Errors tab shows `LSP server "<name>" is not used for .yml files`.
+
+GitHub Copilot CLI support for the plugin's `.lsp.json` has not been verified.
+
 == Testing locally
 
 To test the plugins without installing from the marketplace:

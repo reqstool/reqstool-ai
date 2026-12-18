@@ -1,0 +1,9 @@
+{
+  "reqstool": {
+    "command": "reqstool",
+    "args": ["lsp"],
+    "extensionToLanguage": {
+      ".yml": "yaml"
+    }
+  }
+}

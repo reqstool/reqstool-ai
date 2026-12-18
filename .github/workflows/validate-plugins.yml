@@ -56,3 +56,15 @@ jobs:
             echo "::error::expected check-release-version.sh to fail when the marketplace version differs"
             exit 1
           fi
+
+      - name: Check the LSP server config
+        run: |
+          bash .github/scripts/check-lsp-config.sh
+          fixture=$(mktemp)
+          echo '{"reqstool":{"command":"reqstool","args":["lsp"],"extensionToLanguage":{".yml":"yaml",".py":"python"}}}' > "$fixture"
+          if bash .github/scripts/check-lsp-config.sh "$fixture"; then
+            echo "::error::expected check-lsp-config.sh to fail when the server claims .py"
+            rm -f "$fixture"
+            exit 1
+          fi
+          rm -f "$fixture"
