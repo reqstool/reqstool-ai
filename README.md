@@ -37,6 +37,10 @@ copilot plugin install reqstool@reqstool-ai
 copilot plugin install reqstool-openspec@reqstool-ai
 ```
 
+### Language server
+
+The `reqstool` plugin also starts `reqstool lsp` for `.yml` files (hover, go to definition, find references and diagnostics on requirement and SVC IDs). It needs `pip install "reqstool[lsp]"` on your `PATH`. Source files (`.py`, `.java`, `.ts`, `.js`) are left to your own language servers, since Claude Code runs one server per file extension.
+
 ### Configure your project
 
 After installing the plugin, run `/reqstool:init` to create `.reqstool-ai.yaml` in your project root:

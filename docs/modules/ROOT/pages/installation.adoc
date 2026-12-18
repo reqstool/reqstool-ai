@@ -57,6 +57,19 @@ modules:
 
 Edit the values to match your project's structure. See xref:configuration.adoc[Configuration] for the full reference.
 
+== Language server
+
+The `reqstool` plugin starts the reqstool language server (`reqstool lsp`) for `.yml` files, which gives hover, go to definition, find references and diagnostics on requirement and SVC IDs in `requirements.yml`, `software_verification_cases.yml` and `manual_verification_results.yml`.
+It needs the reqstool CLI with the `lsp` extra on your `PATH`:
+
+[source,bash]
+----
+pip install "reqstool[lsp]"
+----
+
+The plugin deliberately does not claim `.py`, `.java`, `.ts` or `.js`.
+Claude Code runs one language server per file extension, so claiming them would either replace your Python, Java or TypeScript language server or be ignored in favour of it, depending on plugin load order.
+
 == Testing locally
 
 To test the plugins without installing from the marketplace:
