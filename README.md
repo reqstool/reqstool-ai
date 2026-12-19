@@ -268,4 +268,4 @@ Full documentation can be found [here](https://reqstool.github.io).
 
 ## License
 
-Apache 2.0 -- see [LICENSE](LICENSE).
+MIT -- see [LICENSE](LICENSE).

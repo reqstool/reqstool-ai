@@ -1,7 +1,7 @@
 ---
 name: reqstool-openspec
 description: Conventions for referencing reqstool requirement and SVC IDs in OpenSpec documents. Use only when an OpenSpec spec.md, proposal or tasks.md references reqstool IDs (such as CORE_0001 or SVC_CORE_0001) or the project has a .reqstool-ai.yaml; not for OpenSpec work in projects without reqstool.
-license: Apache-2.0
+license: MIT
 allowed-tools: Read, Grep, Glob, Skill, Bash(reqstool generate-json:*)
 metadata:
   author: reqstool-ai
