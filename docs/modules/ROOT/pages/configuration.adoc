@@ -1,10 +1,12 @@
 = Configuration
+:description: Reference for .reqstool-ai.yaml, the MCP server entry and the language server entry of the reqstool-ai plugin.
 
-After installing, edit `.reqstool-ai.yaml` in your project root:
+== .reqstool-ai.yaml
+
+The skills and commands read `.reqstool-ai.yaml` from the project root. `/reqstool:init` creates it.
 
 [source,yaml]
 ----
-# .reqstool-ai.yaml
 urn: my-project
 revision: "0.1.0"
 system:
@@ -20,31 +22,94 @@ modules:
     svc_prefix: SVC_CLI_
 ----
 
-== Config reference
-
-[cols="1,2"]
+[cols="2,1,1,3"]
 |===
-| Field | Description
+| Key | Type | Default | Description
 
 | `urn`
-| Project URN used in reqstool YAML files and filter keys
+| string
+| none, required
+| Project URN used in the reqstool YAML files and filter keys.
 
 | `revision`
-| Version string for new requirements and SVCs
+| string
+| `"0.1.0"` in `/reqstool:init`
+| Revision stamped on new requirements and SVCs.
 
 | `system.path`
-| Path to the system-level reqstool directory (SSOT)
+| string
+| `docs/reqstool` in `/reqstool:init`
+| Directory with the system-level `requirements.yml` and `software_verification_cases.yml`. A relative path is resolved against the directory that holds `.reqstool-ai.yaml`. `reqstool mcp`, `reqstool enrich` and the openspecui hook read this key.
 
 | `modules.<name>.path`
-| Path to a subproject's reqstool directory
+| string
+| none, required
+| Directory with the module's filter files. The name is the argument you pass to commands such as `/reqstool:status core`.
 
 | `modules.<name>.req_prefix`
-| Requirement ID prefix for this module (e.g., `CORE_`)
+| string
+| none, required
+| Prefix for new requirement IDs of the module, for example `CORE_`. Use `""` when you manage IDs by hand.
 
 | `modules.<name>.svc_prefix`
-| SVC ID prefix for this module (e.g., `SVC_CORE_`)
+| string
+| none, required
+| Prefix for new SVC IDs of the module, for example `SVC_CORE_`.
 |===
 
-== How it works
+At least one module is required. The skills read the file at run time, so there is no build step.
 
-All skills read `.reqstool-ai.yaml` from the project root at runtime. This config file defines the project URN, module paths, and ID prefixes. No template substitution or build step is needed -- the same skill files work across any project with a valid config.
+== MCP server
+
+Add the reqstool MCP server to `.mcp.json` in your project root:
+
+[source,json]
+----
+{
+  "mcpServers": {
+    "reqstool": {
+      "command": "reqstool",
+      "args": ["mcp"]
+    }
+  }
+}
+----
+
+With no source arguments, `reqstool mcp` looks for `.reqstool-ai.yaml` in its working directory and in each parent directory, and serves the dataset at `system.path`. If it finds none, it exits with status 2 and asks for an explicit source. To pin a dataset, pass one. A relative path is resolved against the server's working directory:
+
+[source,json]
+----
+{
+  "mcpServers": {
+    "reqstool": {
+      "command": "reqstool",
+      "args": ["mcp", "local", "-p", "docs/reqstool"]
+    }
+  }
+}
+----
+
+`/reqstool:init` can write this entry for you. See xref:reqstool-client::mcp.adoc[MCP server] for the available tools.
+
+== Language server
+
+The `reqstool` plugin registers the reqstool language server for `.yml` files in `plugins/reqstool/.lsp.json`:
+
+[source,json]
+----
+{
+  "reqstool": {
+    "command": "reqstool",
+    "args": ["lsp"],
+    "extensionToLanguage": {
+      ".yml": "yaml"
+    }
+  }
+}
+----
+
+In `requirements.yml`, `software_verification_cases.yml` and `manual_verification_results.yml` it gives the JSON Schema description of the field under the cursor on hover, go to definition from an `id:` line to the entries that reference it, and diagnostics. Other YAML files get nothing from it.
+
+The plugin does not claim `.py`, `.java`, `.ts` or `.js`. Claude Code runs one language server per file extension, and those extensions belong to your Python, Java and TypeScript language servers. If another enabled plugin already claims `.yml`, only the first registered server handles those files, and the `/plugin` Errors tab shows `LSP server "<name>" is not used for .yml files`.
+
+See xref:reqstool-client::lsp.adoc[LSP server] for everything the server can do. For source files, use an editor client such as the https://github.com/reqstool/reqstool-vscode[VS Code extension].

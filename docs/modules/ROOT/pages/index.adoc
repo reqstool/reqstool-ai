@@ -1,34 +1,25 @@
-= reqstool AI Integration
+= reqstool-ai
+:description: reqstool-ai is a plugin for Claude Code and GitHub Copilot CLI with skills and commands for reqstool requirements traceability.
 
-AI-assisted management of https://github.com/reqstool/reqstool-client[reqstool] requirements traceability, with optional https://github.com/openspec-dev/openspec[OpenSpec] integration.
+reqstool-ai is a plugin for https://claude.ai/code[Claude Code] and https://docs.github.com/en/copilot[GitHub Copilot CLI]. Its skills and commands help an AI assistant add requirements and verification cases, check traceability status and place `@Requirements` and `@SVCs` annotations the way reqstool expects.
 
-Distributed as a plugin that works with both Claude Code and GitHub Copilot CLI — same plugin, same format.
+It works with the xref:reqstool-client::index.adoc[reqstool client]: the plugin reads and writes the dataset, and the client reports on it. The assistant can also query the dataset through the xref:reqstool-client::mcp.adoc[MCP server] and the xref:reqstool-client::lsp.adoc[LSP server].
 
-== Features
+== What you get
 
-* Commands for common reqstool operations (status, add requirements, add SVCs)
-* Interactive `/reqstool:init` to scaffold project configuration
-* Convention skills auto-applied when working with reqstool files (annotation placement, decomposition patterns)
-* Optional OpenSpec integration via separate `reqstool-openspec` plugin
-
-== Supported AI tools
-
-[cols="1,1"]
-|===
-| Tool | Status
-
-| https://claude.ai/code[Claude Code]
-| Supported
-
-| https://docs.github.com/en/copilot[GitHub Copilot CLI]
-| Supported
-|===
+* Commands you run yourself: `/reqstool:init`, `/reqstool:add-req`, `/reqstool:add-svc` and `/reqstool:status`.
+* A convention skill that the assistant applies when it works with reqstool files and annotations.
+* An optional `reqstool-openspec` plugin with conventions for referencing reqstool IDs in https://github.com/Fission-AI/OpenSpec[OpenSpec] specs.
+* A language server entry that gives Claude Code hover, go to definition and diagnostics in reqstool YAML files.
 
 == Prerequisites
 
-* https://github.com/reqstool/reqstool-client[reqstool CLI] (`pipx install reqstool`)
-* https://github.com/openspec-dev/openspec[OpenSpec] (optional)
+* Claude Code or GitHub Copilot CLI.
+* The reqstool client on your `PATH`: `pipx install reqstool`.
+* OpenSpec, only for the `reqstool-openspec` plugin.
 
-== License
+== Next steps
 
-MIT.
+* xref:installation.adoc[Install the plugin].
+* xref:usage.adoc[Add a requirement and check status].
+* New to reqstool? Start with xref:reqstool::getting-started.adoc[Getting started].

@@ -1,85 +1,79 @@
-= Skills and Commands
+= Skills and commands
+:description: Reference for the commands and skills in the reqstool and reqstool-openspec plugins.
 
-== Commands (user-invoked)
+Commands are skills that you invoke by name. Auto-applied skills load when the assistant works with matching files.
 
-[cols="1,2"]
+== reqstool plugin
+
+[cols="1,3"]
 |===
 | Command | Description
 
 | `/reqstool:init`
-| Create or update `.reqstool-ai.yaml` configuration interactively
-
-| `/reqstool:status`
-| Show requirements traceability status for one or all modules
+| Create or update `.reqstool-ai.yaml` interactively, and optionally add the MCP server to your MCP configuration.
 
 | `/reqstool:add-req`
-| Add a new requirement and update subproject filters
+| Add a requirement to the system `requirements.yml` and update the module filter. Accepts a module name, parent for decomposition, significance and categories.
 
 | `/reqstool:add-svc`
-| Add a new Software Verification Case and update filters
+| Add a software verification case for a requirement to `software_verification_cases.yml` and update the module filter.
 
+| `/reqstool:status`
+| Show traceability status for the system or one module. Uses the MCP server when it is configured, and otherwise runs `reqstool status local`.
 |===
 
-== Skills (auto-applied)
-
-Skills are applied automatically based on context — no manual invocation needed.
-
-[cols="1,2"]
+[cols="1,3"]
 |===
-| Skill | Auto-applied when...
+| Skill | Auto-applied when
 
 | `reqstool-conventions`
-| Working with reqstool YAML files, `@Requirements`/`@SVCs` annotations, or `.reqstool-ai.yaml`
-
+| Working with reqstool YAML files, `@Requirements` and `@SVCs` annotations, or `.reqstool-ai.yaml`.
 |===
 
-=== reqstool-openspec plugin (separate install)
+The `reqstool-conventions` skill bundles these reference files:
 
-Install: `/plugin install reqstool-openspec@reqstool-ai --scope project`
-
-[cols="1,2"]
-|===
-| Skill | Auto-applied when...
-
-| `reqstool-openspec`
-| Working with OpenSpec spec.md files that reference reqstool IDs
-|===
-
-=== reqstool-conventions
-
-Bundled convention docs that guide the AI assistant:
-
-[cols="1,2"]
+[cols="1,3"]
 |===
 | Reference file | Description
 
 | `reqstool-overview.md`
-| What reqstool is — architecture (system/microservice/external), YAML files, imports, filters, implementations, CLI basics
+| What reqstool is: architecture (system, microservice, external), YAML files, imports, filters, implementations and CLI basics.
 
 | `reqstool-conventions.md`
-| Entry point — config reference, links to other convention docs
+| Entry point: config reference and links to the other convention files.
 
 | `reqstool-annotation-conventions.md`
-| `@Requirements`/`@SVCs` placement for Java, Python, and TypeScript
+| Where to place `@Requirements` and `@SVCs` in Java, Python and TypeScript.
 
 | `reqstool-decomposition-conventions.md`
-| Parent-child hierarchies, dot notation, lifecycle states
+| Parent-child hierarchies, dot-notation IDs and lifecycle states.
 
 | `reqstool-build-config-conventions.md`
-| Build-tool/test-runner config for correct `@SVCs` test result mapping (e.g. Gradle parameterized test display names)
+| Build tool and test runner configuration for correct `@SVCs` test result mapping, for example Gradle parameterized test display names.
 |===
 
-=== reqstool-openspec (separate plugin)
+== reqstool-openspec plugin
 
-OpenSpec integration conventions:
+Install it separately. See xref:installation.adoc[Installation].
 
-[cols="1,2"]
+[cols="1,3"]
+|===
+| Name | Description
+
+| `/reqstool-openspec:init`
+| Write `openspec/openspecui.hooks.ts` into the project so openspecui enriches OpenSpec documents with reqstool requirement and SVC titles and descriptions. Run it again to upgrade the hook.
+
+| `reqstool-openspec` (skill)
+| Auto-applied when working with OpenSpec spec, proposal or tasks files that reference reqstool IDs, or in a project with `.reqstool-ai.yaml`.
+|===
+
+[cols="1,3"]
 |===
 | Reference file | Description
 
 | `reqstool-openspec-conventions.md`
-| Guide for writing spec.md files that reference reqstool IDs
+| How to write OpenSpec specs that reference reqstool IDs.
 
 | `config-rules.yaml`
-| Rules snippet to merge into `openspec/config.yaml`
+| Rules to merge into `openspec/config.yaml`.
 |===
