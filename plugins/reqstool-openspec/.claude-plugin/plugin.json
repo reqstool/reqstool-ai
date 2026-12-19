@@ -1,11 +1,11 @@
 {
   "name": "reqstool-openspec",
   "description": "OpenSpec integration for reqstool — conventions for referencing reqstool IDs in OpenSpec files, plus an openspecui hook that enriches all OpenSpec documents with reqstool requirement/SVC titles and descriptions at read time.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": {
     "name": "reqstool",
     "url": "https://github.com/reqstool"
   },
-  "license": "Apache-2.0",
+  "license": "MIT",
   "keywords": ["reqstool", "openspec", "requirements", "traceability", "specs"]
 }

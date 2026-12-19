@@ -1,7 +1,7 @@
 ---
 name: reqstool-conventions
 description: reqstool conventions for requirements, annotations, and decomposition. Auto-applied when working with reqstool YAML files (requirements.yml, software_verification_cases.yml), @Requirements/@SVCs annotations, or .reqstool-ai.yaml.
-license: Apache-2.0
+license: MIT
 allowed-tools: Read, Grep, Glob
 metadata:
   author: reqstool-ai

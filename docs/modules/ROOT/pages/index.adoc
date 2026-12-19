@@ -31,4 +31,4 @@ Distributed as a plugin that works with both Claude Code and GitHub Copilot CLI 
 
 == License
 
-Apache 2.0.
+MIT.
