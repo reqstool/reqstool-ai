@@ -1,0 +1,58 @@
+= Usage
+:description: Create the reqstool-ai config, add requirements and verification cases, and check traceability status from your AI assistant.
+
+== Set up a project
+
+. Run `/reqstool:init`. The assistant asks for the project URN, the revision, the system path and one or more modules, then writes `.reqstool-ai.yaml`.
+. It offers to add the reqstool MCP server to your MCP configuration.
+. If a dataset already exists, it runs `reqstool status local -p <system path>` to check the config.
+
+Run `/reqstool:init` again to add modules or change values. The assistant reads the existing file and uses it as the defaults.
+
+== Add a requirement and a verification case
+
+[source,text]
+----
+/reqstool:add-req core The service greets the user by name
+/reqstool:add-svc CORE_0001
+----
+
+`/reqstool:add-req` takes a description of the requirement and, optionally, a module name. It adds the requirement to the system `requirements.yml`, picks the next ID from the module's `req_prefix` and updates the module's filter. `/reqstool:add-svc` takes a requirement ID or a description of the test scenario, drafts a GIVEN/WHEN/THEN scenario and adds the case to `software_verification_cases.yml`.
+
+Annotate the code with `@Requirements` and the tests with `@SVCs`. The `reqstool-conventions` skill tells the assistant where to place them. Annotation libraries and build plugins are described under xref:reqstool::components.adoc[Components].
+
+== Check status
+
+[source,text]
+----
+/reqstool:status
+/reqstool:status core
+----
+
+With no argument the command checks the system path. With a module name it checks that module. The command calls the `get_status` tool of the MCP server when one is configured, and otherwise runs the client:
+
+[source,bash]
+----
+reqstool status local -p docs/reqstool
+----
+
+For a dataset with one requirement and no code or tests yet, the client prints:
+
+[source,text]
+----
+Requirements status · my-project
+
+COMPLETE (0)
+
+INCOMPLETE (1)
+  CORE_0001           my-project  not implemented · automated test missing
+0/1 complete · 1 incomplete · FAIL
+----
+
+== MCP server
+
+The reqstool MCP server gives the assistant tools to query the dataset. With no arguments, `reqstool mcp` walks up from its working directory to the nearest `.reqstool-ai.yaml` and serves the dataset at `system.path`. The same configuration then works for every contributor, wherever the repository is cloned. See xref:configuration.adoc#mcp-server[MCP server] for the configuration and xref:reqstool-client::mcp.adoc[MCP server] in the client docs for the tools.
+
+== OpenSpec
+
+With the `reqstool-openspec` plugin installed, run `/reqstool-openspec:init` to write `openspec/openspecui.hooks.ts` into your project. The assistant also applies the `reqstool-openspec` skill when it edits OpenSpec specs that reference reqstool IDs. See xref:skills.adoc[Skills and commands].

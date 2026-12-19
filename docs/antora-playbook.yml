@@ -2,7 +2,7 @@
 # For local development only. Published site: https://reqstool.github.io
 
 site:
-  title: Reqstool AI Integration
+  title: reqstool-ai
   url: https://github.com/reqstool/reqstool-ai
   start_page: reqstool-ai::index.adoc
 

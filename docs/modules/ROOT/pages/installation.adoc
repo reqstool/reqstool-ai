@@ -1,18 +1,28 @@
 = Installation
+:description: Install the reqstool-ai plugin in Claude Code or GitHub Copilot CLI.
 
-reqstool-ai is distributed as a plugin that works with both Claude Code and GitHub Copilot CLI.
+== Install reqstool
 
-== Claude Code
+The plugin calls the reqstool client for status checks and for the MCP and language servers:
 
 [source,bash]
 ----
-# Add marketplace (one-time)
+pipx install reqstool
+reqstool --version
+----
+
+== Claude Code
+
+[source,text]
+----
 /plugin marketplace add reqstool/reqstool-ai
-
-# Install core plugin
 /plugin install reqstool@reqstool-ai --scope project
+----
 
-# Optional: OpenSpec integration
+To add OpenSpec integration, install the second plugin as well:
+
+[source,text]
+----
 /plugin install reqstool-openspec@reqstool-ai --scope project
 ----
 
@@ -20,85 +30,36 @@ reqstool-ai is distributed as a plugin that works with both Claude Code and GitH
 
 [source,bash]
 ----
-# Add marketplace (one-time)
 copilot plugin marketplace add reqstool/reqstool-ai
-
-# Install core plugin
 copilot plugin install reqstool@reqstool-ai
-
-# Optional: OpenSpec integration
 copilot plugin install reqstool-openspec@reqstool-ai
 ----
 
-== Post-install configuration
+Skip the last command if you do not use OpenSpec.
 
-After installing the plugin, create a `.reqstool-ai.yaml` config file in your project root.
-Use the template from the repo as a starting point:
+== Update
 
-[source,yaml]
+[source,text]
 ----
-# Project URN — matches the urn in your reqstool YAML files
-urn: my-project
-
-# Revision string for new requirements and SVCs
-revision: "0.1.0"
-
-# System-level reqstool directory (contains the SSOT requirements and SVCs)
-system:
-  path: docs/reqstool
-
-# Subproject modules
-modules:
-  core:
-    path: core/docs/reqstool
-    req_prefix: CORE_
-    svc_prefix: SVC_CORE_
-----
-
-Edit the values to match your project's structure. See xref:configuration.adoc[Configuration] for the full reference.
-
-== Language server (Claude Code)
-
-In Claude Code, the `reqstool` plugin starts the reqstool language server (`reqstool lsp`) for `.yml` files, which gives hover, go to definition, find references and diagnostics on requirement and SVC IDs in `requirements.yml`, `software_verification_cases.yml` and `manual_verification_results.yml`.
-Other YAML files (workflows, `antora.yml` and so on) get no diagnostics or results from it.
-It needs reqstool 1.0 or later on your `PATH`:
-
-[source,bash]
-----
-pipx install reqstool
-----
-
-The plugin deliberately does not claim `.py`, `.java`, `.ts` or `.js`.
-Claude Code runs one language server per file extension, so claiming them would either replace your Python, Java or TypeScript language server or be ignored in favour of it, depending on plugin load order.
-
-If another enabled plugin already claims `.yml`, only the first registered server handles those files, and the `/plugin` Errors tab shows `LSP server "<name>" is not used for .yml files`.
-
-GitHub Copilot CLI support for the plugin's `.lsp.json` has not been verified.
-
-== Testing locally
-
-To test the plugins without installing from the marketplace:
-
-[source,bash]
-----
-# Claude Code
-claude --plugin-dir ./plugins/reqstool
-claude --plugin-dir ./plugins/reqstool-openspec
-
-# Copilot CLI
-copilot --plugin-dir ./plugins/reqstool
-copilot --plugin-dir ./plugins/reqstool-openspec
-----
-
-== Updating
-
-[source,bash]
-----
-# Claude Code
 /plugin update reqstool@reqstool-ai
 /plugin update reqstool-openspec@reqstool-ai
-
-# Copilot CLI
-copilot plugin update reqstool@reqstool-ai
-copilot plugin update reqstool-openspec@reqstool-ai
 ----
+
+In Copilot CLI, use `copilot plugin update reqstool@reqstool-ai`.
+
+== Try the plugin from a checkout
+
+To load the plugins for one session without installing them:
+
+[source,bash]
+----
+git clone https://github.com/reqstool/reqstool-ai.git
+claude --plugin-dir ./reqstool-ai/plugins/reqstool
+claude --plugin-dir ./reqstool-ai/plugins/reqstool-openspec
+----
+
+Copilot CLI accepts the same `--plugin-dir` option.
+
+== Next step
+
+Run `/reqstool:init` in your project to create `.reqstool-ai.yaml`. See xref:usage.adoc[Usage].
